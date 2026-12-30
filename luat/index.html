@@ -8,54 +8,74 @@
   <meta property="og:title" content="Hỏi Luật Trí tuệ nhân tạo">
   <meta property="og:description" content="Gõ câu hỏi thường ngày, xem Điều nào trong Luật Trí tuệ nhân tạo nói về việc đó.">
   <meta property="og:image" content="https://ngoc-chien-nguyen.github.io/luat/preview.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6f65'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23f7e893' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23152033'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23f2dc5d' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap&subset=vietnamese">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=STIX+Two+Text:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <header><a href="../">Ngoc Chien Nguyen</a></header>
-  <main>
-    <h1>Hỏi Luật Trí tuệ nhân tạo</h1>
-    <p>Gõ câu hỏi như bạn vẫn nói, có dấu hay không dấu đều được. Trang này chỉ ra Điều nào trong Luật 134/2025/QH15 nói về việc đó, hoặc báo khi câu hỏi có vẻ thuộc luật khác.</p>
-    <p lang="en" class="english">Ask Vietnam’s Law on AI a question in everyday Vietnamese. The page shows the closest articles, or says when the question seems to belong to another law.</p>
+  <header class="wrap top"><a href="../">Ngoc Chien Nguyen</a></header>
+
+  <main class="wrap">
+    <h1>Luật AI nói gì về chuyện của bạn?</h1>
+    <p class="lead">Luật Trí tuệ nhân tạo của Việt Nam có 35 Điều. Gõ điều bạn thắc mắc, trang tìm đoạn luật gần nhất và nói lại cho dễ hiểu.</p>
+    <p class="small" lang="en">Ask in everyday Vietnamese. The page finds the closest part of Vietnam’s AI Law and explains it in plain words.</p>
+
     <form id="form">
-      <input id="question" type="search" maxlength="500" aria-label="Câu hỏi của bạn" placeholder="Ví dụ: ảnh do AI vẽ có phải gắn nhãn không?" autocomplete="off">
+      <input id="question" type="search" maxlength="500" aria-label="Câu hỏi của bạn" placeholder="Gõ câu hỏi, không cần dấu" autocomplete="off" enterkeyhint="search">
       <button>Tìm</button>
     </form>
-    <div class="examples" id="examples"></div>
+    <p class="examples" id="examples">Chưa biết hỏi gì? Bấm thử:</p>
+
     <div id="results" aria-live="polite"></div>
 
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <p class="small" id="note">Mỗi vạch là một Điều của luật.</p>
+
+    <details class="all">
+      <summary>Xem tên cả 35 Điều</summary>
+      <ul class="articles" id="all"></ul>
+    </details>
+
     <section>
-      <h2>Tìm đúng tới đâu?</h2>
-      <p>Trang được chấm bằng 61 câu hỏi do người khác viết: mục hỏi đáp của các trang luật và công nghệ, tiêu đề báo, đề thi trắc nghiệm công chức. Cách tìm được chốt trước, rồi mới đi gom câu hỏi và chấm đúng một lần.</p>
-      <table>
-        <tr><th scope="col">Kết quả</th><th scope="col">Bản trước</th><th scope="col">Bản này</th></tr>
-        <tr><td>Điều đúng nằm trong ba kết quả đầu</td><td>35/41</td><td>40/41</td></tr>
-        <tr><td>Điều đúng đứng đầu</td><td>9/41</td><td>34/41</td></tr>
-        <tr><td>Luật có trả lời mà trang bảo không</td><td>0/41</td><td>3/41</td></tr>
-        <tr><td>Nhận ra câu luật này không trả lời</td><td>11/20</td><td>15/20</td></tr>
-      </table>
-      <p>Với bản này, gõ có dấu, không dấu hay lẫn lộn đều cho cùng số điểm.</p>
-      <p>Có 12 câu nhận nhiều Điều làm đáp án, và ra một trong số đó là tính đúng. Riêng 29 câu chỉ có một đáp án, trang tìm đúng 28. Đáp án lấy theo Điều mà bài gốc dẫn; bài nào không dẫn thì trợ lý AI đọc luật rồi chọn.</p>
-      <p>Sau lần chấm đó, trang được sửa thêm theo những câu còn sai. Bản sau khi sửa chưa được chấm bằng câu hỏi mới.</p>
-      <h2>Trang này còn sai ở đâu?</h2>
-      <ul>
-        <li>Nó vẫn có lúc đưa ra ba Điều cho một câu thuộc luật khác. Hãy đọc Điều luật trước khi tin.</li>
-        <li>Nó chỉ tìm trong luật, chưa tìm trong các nghị định và thông tư hướng dẫn.</li>
-        <li>Câu hỏi để chấm lấy từ bài viết và đề thi, không phải từ người dùng trang này. Bản không dấu của chúng do máy tạo ra.</li>
+      <h2>Trang này đúng tới đâu?</h2>
+      <p>Trang được thử bằng 61 câu hỏi do người khác viết.</p>
+      <ul class="facts">
+        <li><strong>40 trên 41 câu</strong> luật có nói tới: Điều đúng nằm trong ba gợi ý.</li>
+        <li><strong>15 trên 20 câu</strong> thuộc luật khác: trang nhận ra. Năm câu còn lại, nó vẫn chỉ vào một Điều không liên quan.</li>
+        <li><strong>3 trên 41 câu</strong> luật có nói tới mà trang lại bảo không.</li>
       </ul>
-      <h2>Trang tìm bằng cách nào?</h2>
-      <p>Trước hết, trang thêm dấu cho những chữ gõ thiếu. Sau đó nó so câu hỏi với lời văn của luật và với những cách hỏi thường ngày do trợ lý AI soạn sẵn cho từng Điều. Khoảng 30 chủ đề của luật khác cũng tham gia so sánh. Nếu một chủ đề đó khớp nhất, trang sẽ báo câu hỏi không thuộc luật này.</p>
+      <p>Vì vậy, hãy đọc Điều luật rồi mới tin. Trang chưa tìm trong các nghị định và thông tư hướng dẫn, và đây không phải tư vấn pháp lý.</p>
+      <details>
+        <summary>Chấm điểm thế nào?</summary>
+        <p>Cách tìm được chốt trước, rồi mới đi gom câu hỏi và chấm đúng một lần. Câu hỏi lấy từ mục hỏi đáp của các trang luật và công nghệ, tiêu đề báo và đề thi trắc nghiệm công chức, không phải từ người dùng trang này.</p>
+        <table>
+          <tr><th scope="col">Kết quả</th><th scope="col">Bản trước</th><th scope="col">Bản này</th></tr>
+          <tr><td>Điều đúng nằm trong ba gợi ý</td><td>35/41</td><td>40/41</td></tr>
+          <tr><td>Điều đúng đứng đầu</td><td>9/41</td><td>34/41</td></tr>
+          <tr><td>Luật có nói mà trang bảo không</td><td>0/41</td><td>3/41</td></tr>
+          <tr><td>Nhận ra câu thuộc luật khác</td><td>11/20</td><td>15/20</td></tr>
+        </table>
+        <p>Với bản này, gõ có dấu, không dấu hay lẫn lộn đều cho cùng số điểm. Bản không dấu của các câu hỏi do máy tạo ra.</p>
+        <p>Có 12 câu nhận nhiều Điều làm đáp án, và ra một trong số đó là tính đúng. Riêng 29 câu chỉ có một đáp án, trang tìm đúng 28. Đáp án lấy theo Điều mà bài gốc dẫn; bài nào không dẫn thì trợ lý AI đọc luật rồi chọn.</p>
+        <p>Sau lần chấm đó, trang được sửa thêm theo những câu còn sai. Bản sau khi sửa chưa được chấm bằng câu hỏi mới.</p>
+      </details>
+      <details>
+        <summary>Trang tìm bằng cách nào?</summary>
+        <p>Trước hết, trang thêm dấu cho những chữ gõ thiếu. Sau đó nó so câu hỏi với lời văn của luật và với những cách hỏi thường ngày do trợ lý AI soạn sẵn cho từng Điều. Điều nào trùng nhiều từ nhất thì đứng đầu, từ càng hiếm càng được nhiều điểm.</p>
+        <p>Câu tóm tắt dễ hiểu cho từng khoản cũng do trợ lý AI viết sẵn từ nguyên văn, không phải viết lúc bạn hỏi.</p>
+        <p>Khoảng 30 chủ đề của luật khác, như bản quyền, thuế hay ly hôn, cũng tham gia so sánh. Nếu một chủ đề đó khớp nhất, trang sẽ báo câu hỏi không thuộc luật này.</p>
+      </details>
     </section>
   </main>
-  <footer>
-    <p>Nguồn: <a href="https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/l134signed-176941401701024378539.pdf">Công báo, Luật số 134/2025/QH15</a>. Trang này không phải tư vấn pháp lý. Câu hỏi được xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+
+  <footer class="wrap">
+    <p>Nguồn: <a href="https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/l134signed-176941401701024378539.pdf">Công báo, Luật số 134/2025/QH15</a>. Câu hỏi được xử lý ngay trên máy bạn, không gửi đi đâu.</p>
     <p>Làm cùng trợ lý lập trình AI.</p>
   </footer>
-  <script src="law.js?v=3"></script>
-  <script src="search.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="law.js?v=4"></script>
+  <script src="search.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
