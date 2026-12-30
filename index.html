@@ -98,9 +98,9 @@
           <h2>Work</h2>
           <p style="margin-bottom:1rem">AI Engineer at CT Group Vietnam, since April 2026. I build and test AI features for business systems:</p>
           <ul class="plain">
-            <li>field extraction from scanned documents, with low-confidence results sent to a person</li>
+            <li>field extraction from scanned documents on a small self-hosted model, with low-confidence results sent to a person and wrong values that slip through tracked as the main error</li>
             <li>meeting minutes and action items, each linked to the original quote (team project)</li>
-            <li>a RAG chatbot with hybrid search and a rule-based check on the numbers in its answers</li>
+            <li>a RAG chatbot with hybrid search, and code that checks the LLM’s tool calls and removes figures it can’t find in the sources</li>
             <li>test sets with paraphrased questions and adversarial prompts</li>
           </ul>
         </div>
