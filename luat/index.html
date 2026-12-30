@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hỏi Luật Trí tuệ nhân tạo</title>
+  <meta name="description" content="Gõ câu hỏi thường ngày, xem Điều nào trong Luật Trí tuệ nhân tạo 134/2025/QH15 nói về việc đó.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6f65'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23f7e893' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap&subset=vietnamese">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="../">Ngoc Chien Nguyen</a></header>
+  <main>
+    <h1>Hỏi Luật Trí tuệ nhân tạo</h1>
+    <p>Gõ câu hỏi như bạn vẫn nói. Trang này chỉ ra Điều nào trong Luật 134/2025/QH15 nói về việc đó, hoặc báo khi luật có vẻ không nói tới.</p>
+    <p lang="en" class="english">Ask Vietnam’s Law on AI a question in everyday Vietnamese. The page shows the closest articles, or says the law probably doesn’t cover it.</p>
+    <form id="form">
+      <input id="question" type="search" maxlength="500" aria-label="Câu hỏi của bạn" placeholder="Ví dụ: ảnh do AI vẽ có phải gắn nhãn không?" autocomplete="off">
+      <button>Tìm</button>
+    </form>
+    <div class="examples" id="examples"></div>
+    <div id="results" aria-live="polite"></div>
+
+    <section>
+      <h2>Tìm đúng tới đâu?</h2>
+      <p>Mỗi câu hỏi trong hai bộ dưới đây đã biết trước Điều cần tìm. “Đúng” nghĩa là Điều đó nằm trong ba kết quả đầu.</p>
+      <table>
+        <tr><th scope="col">Cách tìm</th><th scope="col">Bộ 1</th><th scope="col">Bộ 2</th></tr>
+        <tr><td>Theo từ khóa (trang này đang dùng)</td><td>33/33</td><td>35/40</td></tr>
+        <tr><td>Theo nghĩa, mô hình embedding nhỏ</td><td>24/33</td><td>chưa đo</td></tr>
+        <tr><td>Kết hợp hai cách</td><td>32/33</td><td>chưa đo</td></tr>
+      </table>
+      <p><strong>Khi luật không có câu trả lời,</strong> trang nhận ra 12 trong 20 câu. Nó cũng báo nhầm 1 trong 20 câu mà luật có trả lời. Đây là các câu không dùng để chỉnh ngưỡng.</p>
+      <p>Câu hỏi do trợ lý AI soạn sau khi đọc luật, nên có thể dễ hơn câu hỏi thật của bạn.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Nguồn: <a href="https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/l134signed-176941401701024378539.pdf">Công báo, Luật số 134/2025/QH15</a>. Trang này không phải tư vấn pháp lý. Câu hỏi được xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+    <p>Làm cùng trợ lý lập trình AI.</p>
+  </footer>
+  <script src="law.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* Colours come from the height scale used to draw the trees: violet at the ground, yellow at the top. */
+:root {
+  --night: #0d1420;
+  --raised: #152033;
+  --line: #2a3850;
+  --ink: #f3f5ec;
+  --muted: #aeb9c9;
+  --teal: #45c4b0;
+  --yellow: #f2dc5d;
+  --coral: #ff9478;
+  --font: "Barlow", "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 var(--font);
+}
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:hover { color: var(--yellow); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.12; text-wrap: balance; }
+p { max-width: 62ch; }
+
+.wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+
+.top { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-block: 1.5rem; }
+.top strong { margin-right: auto; font-weight: 600; }
+
+/* First screen: who I am, next to one real tree. */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: center; padding-block: 1rem 4rem; }
+.hero h1 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); margin-bottom: 1.25rem; }
+.hero p + p { margin-top: 1rem; }
+.hero .muted { color: var(--muted); }
+
+.game { background: var(--raised); border-radius: 18px; padding: 1.25rem; }
+.game canvas { display: block; width: 100%; height: min(56vh, 29rem); cursor: grab; touch-action: pan-y; border-radius: 10px; }
+.game canvas:active { cursor: grabbing; }
+.game h2 { font-size: 1.35rem; }
+.game .height { color: var(--muted); font-size: 1rem; }
+.answers { min-height: 6.4rem; margin-top: 0.75rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices[hidden] { display: none; }
+.verdict p { font-size: 1.05rem; }
+.right { color: var(--teal); font-weight: 600; }
+.wrong { color: var(--coral); font-weight: 600; }
+
+button {
+  font: inherit; font-size: 1rem; font-weight: 500; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; min-height: 2.75rem; cursor: pointer;
+}
+button:hover { border-color: var(--teal); }
+button.next { background: var(--teal); border-color: var(--teal); color: var(--night); font-weight: 600; margin-top: 0.75rem; }
+button.next:hover { background: var(--yellow); border-color: var(--yellow); }
+
+section { padding-block: 4rem; border-top: 1px solid var(--line); }
+section > .wrap > h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1.25rem; }
+
+.errors { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: start; }
+.errors p + p { margin-top: 1rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; font-size: 1rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: 0.6rem; }
+th { font-weight: 500; color: var(--muted); padding: 0.25rem 0.5rem; text-align: right; }
+thead th { text-align: center; }
+td { width: 3.1rem; height: 2.5rem; text-align: center; border-radius: 6px; background: var(--raised); color: var(--muted); }
+td.hit { background: color-mix(in srgb, var(--teal) var(--share), var(--raised)); color: var(--ink); }
+td.miss { background: color-mix(in srgb, var(--coral) var(--share), var(--raised)); color: var(--ink); }
+
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0.5rem 3rem; padding-block: 1.75rem; }
+.project + .project { border-top: 1px solid var(--line); }
+.project h3 { font-size: 1.35rem; }
+.project .meta { color: var(--muted); font-size: 1rem; margin-top: 0.3rem; }
+.project p + p { margin-top: 0.75rem; }
+
+ul.plain { padding-left: 1.1rem; max-width: 62ch; }
+ul.plain li + li { margin-top: 0.5rem; }
+ul.plain li::marker { color: var(--teal); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+.two h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 1rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 1rem; }
+footer p + p { margin-top: 0.5rem; }
+
+@media (max-width: 60rem) {
+  .hero, .errors, .project, .two { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .project { gap: 0.75rem; }
+  .hero { padding-bottom: 3rem; }
+}
+@media (max-width: 30rem) {
+  .top strong { width: 100%; }
+  .wrap { width: calc(100% - 2rem); }
+  td { width: 2.3rem; height: 2.2rem; }
+  th { padding-inline: 0.2rem; font-size: 0.9rem; }
+  table { border-spacing: 2px; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

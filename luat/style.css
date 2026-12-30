@@ -1,0 +1,40 @@
+:root {
+  --paper: #f5f7f3; --card: #ffffff; --line: #d3dad6; --ink: #16202e; --muted: #536071;
+  --teal: #0f6f65; --mark: #f7e893;
+  --font: "Barlow", "Bahnschrift", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--font); }
+main, header, footer { width: min(46rem, 100% - 2.5rem); margin-inline: auto; }
+a { color: var(--teal); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+header { padding-block: 1.5rem; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1 + p { margin-top: 0.9rem; color: var(--muted); }
+form { display: flex; gap: 0.5rem; margin-top: 1.75rem; }
+input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--card); border: 1.5px solid var(--muted); border-radius: 10px; padding: 0.7rem 0.9rem; }
+button { font: inherit; cursor: pointer; border-radius: 10px; }
+form button { background: var(--teal); color: #fff; font-weight: 600; border: 0; padding: 0 1.4rem; }
+form button:hover { background: #0b554d; }
+.examples { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.examples button { background: none; border: 1.5px solid var(--line); color: var(--teal); font-size: 1rem; font-weight: 500; padding: 0.45rem 0.8rem; text-align: left; min-height: 2.75rem; }
+.examples button:hover { border-color: var(--teal); }
+#results { margin-top: 2.25rem; }
+#results:empty { display: none; }
+.english { margin-top: 0.6rem; color: var(--muted); font-size: 1rem; }
+.refusal { font-size: 1.25rem; font-weight: 600; }
+.note { color: var(--muted); font-size: 1rem; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+article h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.6rem; }
+article p + p { margin-top: 0.6rem; }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding-inline: 0.1em; }
+summary { cursor: pointer; color: var(--teal); font-weight: 500; margin-top: 0.8rem; padding-block: 0.3rem; }
+details p:first-of-type { margin-top: 0.6rem; }
+section { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+section h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.8rem; }
+section p + p { margin-top: 0.8rem; }
+table { border-collapse: collapse; margin-block: 1rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.5rem 1.5rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+footer { padding-block: 3rem; color: var(--muted); font-size: 1rem; }
+@media (max-width: 30rem) { form { flex-direction: column; } form button { min-height: 3rem; } }

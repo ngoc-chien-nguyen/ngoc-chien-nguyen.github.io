@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ngoc Chien Nguyen, AI Engineer</title>
+  <meta name="description" content="AI Engineer in Ho Chi Minh City. Document AI, RAG, and testing whether AI systems are right.">
+  <meta property="og:title" content="Ngoc Chien Nguyen, AI Engineer">
+  <meta property="og:description" content="Can you name a tree from its laser scan? See if you can beat my model.">
+  <meta property="og:image" content="https://ngoc-chien-nguyen.github.io/preview.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 26 24H6z' fill='%2345c4b0'/%3E%3Cpath d='M14 24h4v6h-4z' fill='%23f2dc5d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <strong>Ngoc Chien Nguyen</strong>
+    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
+    <a href="cv.pdf">CV (PDF)</a>
+    <a href="https://github.com/ngoc-chien-nguyen">GitHub</a>
+    <a href="https://www.linkedin.com/in/chi%E1%BA%BFn-nguy%E1%BB%85n-654333306/">LinkedIn</a>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>I build AI features, then check whether they’re right.</h1>
+        <p>I’m an AI Engineer in Ho Chi Minh City. I work on document AI, RAG and ways to test AI systems.</p>
+        <p class="muted">The tree here is a real laser scan from a drone. I trained a model to name the species, starting from the project that won me first prize at the HUTECH AI Challenge 2025. See if you can beat it.</p>
+      </div>
+      <div class="game">
+        <canvas id="tree" tabindex="0" role="img" aria-label="Laser scan of a tree. Drag, or use the left and right arrow keys, to turn it."></canvas>
+        <h2>Which tree is this?</h2>
+        <p class="height" id="height"></p>
+        <div class="answers">
+          <div class="choices" id="choices"></div>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Where the tree model goes wrong</h2>
+        <div class="errors">
+          <div>
+            <p>It named 75 of 97 trees it had never seen, all from the forests it was trained on. Conifers are easy: 48 of 50 right.</p>
+            <p>Birch and aspen are not. It called 12 of the 19 birches aspen, so I wouldn’t use it to count birches. The features only describe height and shape, and by those numbers the two look alike.</p>
+            <p>Each scan becomes a row of numbers about height, shape and crown. A logistic regression model, tuned with 5-fold cross-validation on 297 other trees, does the rest.</p>
+            <p><a href="https://github.com/ngoc-chien-nguyen/LiDAR-Classification">Code on GitHub</a></p>
+          </div>
+          <div class="scroll"><table id="matrix"><caption>Rows: real species. Columns: what the model said.</caption></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Other projects</h2>
+        <article class="project">
+          <div><h3>Article Search for Vietnam’s AI Law</h3><p class="meta">Personal project, 2026, built with an AI coding assistant</p></div>
+          <div>
+            <p>Type a question in everyday Vietnamese and get the closest articles of the law. If the law probably doesn’t cover it, the page says so.</p>
+            <p>The right article was in the top 3 for 68 of 73 test questions. Knowing when to refuse is harder: it caught 12 of 20 questions the law doesn’t answer, and wrongly refused 1 of 20 that it does.</p>
+            <p><a href="luat/">Try it (in Vietnamese)</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <div><h3>Federated Learning for Durian Disease Classification</h3><p class="meta">Graduation thesis, 2026</p></div>
+          <div>
+            <p>How do farms train one model together without sharing photos? I compared four methods on 10 disease classes, with three simulated farms.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div><h3>Daily Electricity Demand Forecasting</h3><p class="meta">Second Prize, IT Got Talent 2025 (415 teams), team of two</p></div>
+          <div><p>Two models for one day of demand, in half-hour steps. The first forecasts the load at 00:30. The second starts from that load and forecasts the rest of the day. So far it has been tested with the measured 00:30 load.</p></div>
+        </article>
+        <article class="project">
+          <div><h3>Faulty Pump Detection from Sound</h3><p class="meta">Consolation Prize, IT Got Talent 2025 (415 teams), team of two</p></div>
+          <div><p>We turned noisy pump recordings into spectrograms, trained a CNN on them, and checked which frequencies it relied on.</p></div>
+        </article>
+        <article class="project">
+          <div><h3>Chronic Kidney Disease Prediction</h3><p class="meta">Second Prize, IT Got Talent 2024 (189 teams); university research, sole author</p></div>
+          <div>
+            <p>Six models compared on routine test results from a public set of 400 patients. Most scored 95% or higher on 80 held-out patients. The set is small, so it needs checking on hospital data before any real use.</p>
+            <p><a href="https://github.com/ngoc-chien-nguyen/Chronic-Kidney-Disease">Code on GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap two">
+        <div>
+          <h2>Work</h2>
+          <p style="margin-bottom:1rem">AI Engineer at CT Group Vietnam, since April 2026. I build and test AI features for internal business systems:</p>
+          <ul class="plain">
+            <li>field extraction from scanned documents, with low-confidence results sent to a person</li>
+            <li>meeting minutes and action items, each linked to the original quote</li>
+            <li>a RAG chatbot with hybrid search and a rule-based check on the numbers in its answers</li>
+            <li>test sets with paraphrased questions and adversarial prompts</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <p>Bachelor’s degree in Information Technology, HUTECH, 2022 to 2026. Valedictorian of the IT program, GPA 3.90/4.0.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Tree scans: <a href="https://www.kaggle.com/datasets/sentinel3734/uav-point-clouds-of-individual-trees">Individual trees in UAV LiDAR point clouds</a> by Ivan D., simplified, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    <p>The tree model and the contest and thesis results are mine. An AI assistant built this page and the law search.</p>
+  </footer>
+
+  <script src="trees.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
