@@ -126,7 +126,5 @@ function buildIndex(law, topics, everyday) {
       topic: other && shareOf(readAs, best) >= MIN_TOPIC_SHARE ? other : null,
     };
   };
-  /* The words worth marking: rare enough in the law to say something. */
-  const keyWords = (question) => new Set(tokenize(question).filter((t) => (byLaw.idf.get(t) ?? 0) > 0.5 && !stops.has(t)));
-  return { ask, keyWords };
+  return { ask };
 }

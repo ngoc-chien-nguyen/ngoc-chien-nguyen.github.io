@@ -1,5 +1,4 @@
-const DEMO = "Học sinh có được học AI không?";
-const EXAMPLES = ["chatbot co phai bao cho khach biet no la may khong", "AI gây thiệt hại thì ai đền?", "Tranh AI vẽ thì ai giữ bản quyền?"];
+const EXAMPLES = ["AI gây thiệt hại thì ai đền", "Chatbot có phải nói nó là máy không", "Học sinh có được học AI không", "Đăng ảnh AI có phải ghi rõ không"];
 const index = buildIndex(LAW, TOPICS, EVERYDAY);
 /* A second index over single lines picks the clause to show. A clause is one numbered line and everything under it. */
 const LINES = LAW.flatMap((a) => {
@@ -21,7 +20,7 @@ const lineScores = (question) => lineIndex.scores(question).map((s, i) => (/^(Ch
 /* A long clause is cut to its opening and the one matching point. */
 const excerpt = ({ clause, body }) => (clause.join("").length < 900 || clause[0] === body ? clause : [clause[0], body]);
 const byId = (id) => document.getElementById(id);
-const form = byId("form"), input = byId("question"), results = byId("results"), examples = byId("examples"), strip = byId("strip");
+const input = byId("question"), answer = byId("answer");
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -29,79 +28,37 @@ const element = (tag, text, className) => {
   return node;
 };
 const button = (text, onclick) => Object.assign(element("button", text), { type: "button", onclick });
-/* "a) ..." is a point under a numbered clause. */
-function isPoint(line) { return /^\p{L}\) /u.test(line); }
 
-/* One line of the law, with a highlighter over the words from the question. Neighbouring words share one stroke. */
-function lawLine(text, terms) {
-  const p = element("p", "", isPoint(text) ? "point" : "");
-  const parts = text.split(/([\p{L}\p{N}_]+)/u), marked = (i) => i % 2 === 1 && i < parts.length && terms.has(parts[i].normalize("NFC").toLowerCase());
-  for (let i = 0; i < parts.length; i++) {
-    if (!marked(i)) { p.append(parts[i]); continue; }
-    let stroke = parts[i];
-    while (parts[i + 1] === " " && marked(i + 2)) { stroke += " " + parts[i + 2]; i += 2; }
-    p.append(element("mark", stroke));
-  }
-  return p;
-}
-
-function sheet(article, terms, best) {
-  const node = element("article", "", "sheet"), lines = article.body.split("\n");
-  const fill = (shown) => node.replaceChildren(element("h3", `Điều ${article.number}. ${article.title}`), ...shown.map((line) => lawLine(line, terms)));
-  const short = best ? excerpt(best) : lines;
-  fill(short);
-  if (short.length < lines.length) node.append(button(`Đọc cả Điều ${article.number}`, () => fill(lines)));
+/* A line that opens to show more. */
+function row(title, note, ...content) {
+  const node = element("details"), summary = element("summary", title);
+  if (note) summary.append(element("small", note));
+  node.append(summary, ...content);
   return node;
 }
 
-function articleList(articles, open) {
-  const list = element("ul", "", "articles");
-  for (const article of articles) {
-    const item = element("li"), row = button("", () => open(article, row));
-    row.append(element("b", `Điều ${article.number}`), element("span", article.title));
-    item.append(row);
-    list.append(item);
-  }
-  return list;
-}
-
-function raise(articles) {
-  [...strip.children].forEach((bar, i) => { bar.className = articles[0] === LAW[i] ? "best" : articles.includes(LAW[i]) ? "near" : ""; });
+/* The law's own words: the clause that was found, or the whole article. */
+function law(article, shown) {
+  const node = element("article", "", "law"), lines = article.body.split("\n");
+  /* "a) ..." is a point under a numbered clause. */
+  const fill = (text) => node.replaceChildren(element("h3", `Điều ${article.number}. ${article.title}`), ...text.map((line) => element("p", line, /^\p{L}\) /u.test(line) ? "point" : "")));
+  fill(shown ?? lines);
+  if (shown && shown.length < lines.length) node.append(button(`Đọc cả Điều ${article.number}`, () => fill(lines)));
+  return node;
 }
 
 /* A whole article: each clause in plain words, then the law itself. */
-function wholeArticle(article, terms) {
-  const node = element("div", "", "whole"), list = element("ul");
-  list.append(...[...new Map(LINES.filter((l) => l.number === article.number).map((l) => [l.place, l.clausePlain])).values()].map((text) => element("li", text)));
-  node.append(element("h2", `Điều ${article.number} nói gì?`), list, element("p", "Do trợ lý AI tóm tắt, nguyên văn ở dưới.", "small"), sheet(article, terms));
-  return node;
+function wholeArticle(article) {
+  const list = element("ul"), clauses = new Map(LINES.filter((l) => l.number === article.number).map((l) => [l.place, l.clausePlain]));
+  list.append(...[...clauses.values()].map((text) => element("li", text)));
+  return [list, row("Đọc nguyên văn", "", law(article))];
 }
 
-/* What the closest clause says in plain words, then the law itself. */
-function answer(article, reply, terms, order) {
-  if (Number(reply.readAs.match(/điều (\d+)/iu)?.[1]) === article.number) return wholeArticle(article, terms);
-  const best = LINES[order.find((i) => LINES[i].number === article.number)], node = element("div");
-  node.append(element("p", "Đoạn gần nhất trong luật nói rằng:", "small"), element("h2", best.plain));
-  node.append(element("p", `${best.place}. Câu trên do trợ lý AI tóm tắt, nguyên văn ở dưới.`, "small"), sheet(article, terms, best));
+const nearest = (articles, best) => {
+  const node = element("div", "", "rows");
+  node.append(...articles.map((a) => row(best(a).plain, `${best(a).place}. ${a.title}`, law(a, excerpt(best(a))))));
   return node;
-}
-
-/* The three closest articles: one open, all three in a list to switch between. */
-function columns(reply) {
-  const terms = index.keyWords(reply.readAs), order = bestFirst(lineScores(reply.readAs));
-  terms.delete("người"); // in nearly every clause, so marking it says nothing
-  const node = element("div", "", "columns"), side = element("div");
-  const list = articleList(reply.results, (article, row) => {
-    list.querySelector("[aria-current]").removeAttribute("aria-current");
-    row.setAttribute("aria-current", "true");
-    node.firstChild.replaceWith(answer(article, reply, terms, order));
-    if (node.firstChild.getBoundingClientRect().top < 0) node.firstChild.scrollIntoView();
-  });
-  list.querySelector("button").setAttribute("aria-current", "true");
-  side.append(element("h3", "Chưa đúng ý? Xem Điều khác"), list);
-  node.append(answer(reply.results[0], reply, terms, order), side);
-  return node;
-}
+};
 
 function refusal({ vietnamese, topic, aboutAI }) {
   if (!vietnamese) return ["Trang này chỉ hiểu tiếng Việt", "This page only understands questions in Vietnamese."];
@@ -110,35 +67,33 @@ function refusal({ vietnamese, topic, aboutAI }) {
   return ["Luật AI có vẻ không nói về việc này", aboutAI ? "Bạn thử hỏi lại bằng cách khác." : "Nếu bạn hỏi về AI, hãy thêm chữ “AI” vào câu."];
 }
 
-function show(question, demo = false) {
-  const reply = index.ask(question), [first] = reply.results;
-  examples.hidden = !demo;
-  results.replaceChildren();
-  if (demo) results.append(element("p", `Ví dụ, khi bạn hỏi “${question}”`, "asked"));
-  else if (reply.readAs !== question.normalize("NFC")) results.append(element("p", `Trang hiểu câu hỏi là: “${reply.readAs}”`, "asked"));
-  if (reply.covered) results.append(columns(reply));
-  else {
-    const [title, advice] = refusal(reply);
-    results.append(element("h2", title), element("p", advice));
-    if (first) {
-      const more = button("Vẫn xem ba Điều gần nhất", () => { more.replaceWith(columns(reply)); raise(reply.results); });
-      more.className = "more";
-      results.append(more);
-    }
+function reply(question) {
+  const found = index.ask(question), [first, ...others] = found.results;
+  const order = bestFirst(lineScores(found.readAs)), best = (article) => LINES[order.find((i) => LINES[i].number === article.number)];
+  const parts = found.readAs === question.normalize("NFC") ? [] : [element("p", `Trang hiểu câu hỏi là: “${found.readAs}”`, "quiet")];
+  if (!found.covered) {
+    const [title, advice] = refusal(found);
+    parts.push(element("h2", title), element("p", advice));
+    if (first) parts.push(row("Vẫn xem ba Điều gần nhất", "", nearest(found.results, best)));
+    return parts;
   }
-  raise(reply.covered ? reply.results : []);
-  byId("note").textContent = reply.covered ? `Mỗi vạch là một Điều của luật. Vạch cao nhất là Điều ${first.number}.` : "Mỗi vạch là một Điều của luật. Không Điều nào khớp rõ với câu hỏi.";
-  if (demo) return;
-  input.blur();
-  if (results.getBoundingClientRect().top > innerHeight * 0.5) form.scrollIntoView();
+  if (Number(found.readAs.match(/điều (\d+)/iu)?.[1]) === first.number) return [...parts, element("h2", `Điều ${first.number}. ${first.title}`), ...wholeArticle(first), element("p", "Phần tóm tắt do trợ lý AI viết.", "quiet")];
+  const clause = best(first);
+  return [...parts, element("h2", clause.plain), element("p", `Theo ${clause.place}. Trợ lý AI tóm tắt từ nguyên văn dưới đây.`, "quiet"), law(first, excerpt(clause)), element("h3", "Chưa đúng ý bạn? Xem thêm"), nearest(others, best)];
 }
 
-form.addEventListener("submit", (e) => { e.preventDefault(); if (input.value.trim()) show(input.value.trim()); });
-for (const question of EXAMPLES) examples.append(button(question, () => { input.value = question; show(question); }));
-strip.append(...LAW.map((a) => { const bar = element("i"); bar.dataset.number = a.number; return bar; }));
-show(DEMO, true);
-byId("all").replaceWith(articleList(LAW, (article, row) => {
-  const next = row.nextElementSibling;
-  if (next) next.remove();
-  else row.after(wholeArticle(article, new Set()));
-}));
+/* The question lives after the # in the address, so Back works, a link can be shared and nothing is sent to a server. */
+function render() {
+  const question = (new URLSearchParams(location.hash.slice(1)).get("q") ?? "").trim().slice(0, 500);
+  document.body.classList.toggle("asked", question !== "");
+  input.value = question;
+  answer.replaceChildren(...(question ? reply(question) : []));
+  scrollTo(0, 0);
+}
+const ask = (question) => { if (question) location.hash = new URLSearchParams({ q: question }); };
+
+byId("form").addEventListener("submit", (e) => { e.preventDefault(); input.blur(); ask(input.value.trim()); });
+byId("examples").append(...EXAMPLES.map((question) => button(question, () => ask(question))));
+byId("all").append(...LAW.map((a) => row(`Điều ${a.number}. ${a.title}`, "", ...wholeArticle(a))));
+addEventListener("hashchange", () => (document.startViewTransition ? document.startViewTransition(render) : render()));
+render();
